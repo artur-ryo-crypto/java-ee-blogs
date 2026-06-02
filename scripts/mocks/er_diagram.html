@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>ER-диаграмма blogs_jee</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f4f7fb; color: #1f2937; }
+.titlebar { background: linear-gradient(180deg, #4d76b9, #355688); color: #fff; padding: 8px 16px; font-size: 13px; font-weight: 600; }
+.canvas { position: relative; width: 100%; height: calc(100vh - 32px);
+    background: linear-gradient(90deg, transparent 39px, rgba(200,210,225,.4) 40px) 0 0 / 40px 40px,
+                linear-gradient(0deg, transparent 39px, rgba(200,210,225,.4) 40px) 0 0 / 40px 40px, #f4f7fb;
+    overflow: hidden; }
+.entity { position: absolute; background: #fff; border: 2px solid #355688; border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10); font-size: 13.5px; min-width: 300px; }
+.entity .head { background: linear-gradient(180deg, #4d76b9, #3b5e9c); color: #fff;
+    padding: 9px 14px; font-weight: 700; font-size: 14.5px; border-radius: 8px 8px 0 0;
+    display: flex; align-items: center; gap: 8px; }
+.entity .head .ico { width: 22px; height: 22px; background: rgba(255, 255, 255, 0.22);
+    border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+.entity .row { display: flex; align-items: center; gap: 10px; padding: 7px 14px;
+    border-top: 1px solid #eef0f4; font-family: 'Consolas', monospace; font-size: 12.5px; }
+.entity .row:nth-child(odd) { background: #fbfcfe; }
+.entity .ico-col { width: 22px; font-size: 12px; color: #888; text-align: center; }
+.entity .ico-col.pk { color: #d4a017; }
+.entity .ico-col.fk { color: #2563eb; }
+.entity .col-name { flex: 1; color: #1f2937; font-weight: 600; }
+.entity .col-type { color: #6b7280; font-size: 12px; }
+.entity .col-flag { font-size: 10.5px; padding: 2px 6px; border-radius: 4px; background: #fef3c7;
+    color: #92400e; font-weight: 700; margin-left: 4px; }
+.entity .col-flag.fk { background: #dbeafe; color: #1e40af; }
+.entity .col-flag.nn { background: #f3f4f6; color: #4b5563; }
+.entity .col-flag.uq { background: #d1fae5; color: #065f46; }
+.link { position: absolute; height: 2px; background: #4d76b9; transform-origin: 0 50%; }
+.link-label { position: absolute; background: #fff; border: 1px solid #4d76b9;
+    color: #355688; font-size: 11.5px; padding: 2px 9px; border-radius: 12px; font-weight: 700; }
+.one, .many { position: absolute; font-size: 18px; color: #355688; font-weight: 800; font-family: 'Times New Roman'; }
+.legend { position: absolute; bottom: 18px; right: 18px; background: #fff;
+    border: 1px solid #d1d5db; border-radius: 8px; padding: 10px 14px; font-size: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+.legend h4 { margin: 0 0 6px; font-size: 12.5px; color: #355688; }
+.legend .item { display: flex; align-items: center; gap: 6px; margin-top: 3px; color: #4b5563; }
+.legend .item .b { display: inline-block; padding: 1px 5px; border-radius: 3px; font-size: 10px; font-weight: 700; font-family: monospace; }
+.legend .pk { background: #fef3c7; color: #92400e; }
+.legend .fk { background: #dbeafe; color: #1e40af; }
+.legend .uq { background: #d1fae5; color: #065f46; }
+.title-card { position: absolute; top: 20px; left: 20px; background: rgba(255,255,255,0.96);
+    border-left: 4px solid #4d76b9; padding: 10px 18px; border-radius: 6px;
+    font-size: 13px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+.title-card .lab { color: #6b7280; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+.title-card .main { color: #111827; font-size: 16px; font-weight: 800; margin-top: 2px; }
+.title-card .meta { color: #6b7280; font-size: 11.5px; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<div class="titlebar">ER-диаграмма базы данных blogs_jee — Aurora Blogs (вариант 5)</div>
+
+<div class="canvas">
+    <div class="title-card">
+        <div class="lab">База данных PostgreSQL 16</div>
+        <div class="main">blogs_jee</div>
+        <div class="meta">схема public · 2 таблицы · связь many-to-one (blogs → authors)</div>
+    </div>
+
+    <!-- AUTHORS -->
+    <div class="entity" style="left: 110px; top: 220px;">
+        <div class="head"><span class="ico">🗒</span> authors (Авторы)</div>
+        <div class="row"><span class="ico-col pk">🔑</span><span class="col-name">id</span><span class="col-type">serial</span><span class="col-flag">PK</span></div>
+        <div class="row"><span class="ico-col">·</span><span class="col-name">name</span><span class="col-type">varchar(100)</span><span class="col-flag nn">NN</span></div>
+        <div class="row"><span class="ico-col">·</span><span class="col-name">registration_date</span><span class="col-type">date</span><span class="col-flag nn">NN</span></div>
+        <div class="row"><span class="ico-col">·</span><span class="col-name">email</span><span class="col-type">varchar(120)</span><span class="col-flag uq">UQ</span><span class="col-flag nn">NN</span></div>
+    </div>
+
+    <!-- BLOGS -->
+    <div class="entity" style="left: 720px; top: 130px;">
+        <div class="head"><span class="ico">🗒</span> blogs (Статьи)</div>
+        <div class="row"><span class="ico-col pk">🔑</span><span class="col-name">id</span><span class="col-type">serial</span><span class="col-flag">PK</span></div>
+        <div class="row"><span class="ico-col fk">🔗</span><span class="col-name">authorid</span><span class="col-type">integer</span><span class="col-flag fk">FK → authors.id</span><span class="col-flag nn">NN</span></div>
+        <div class="row"><span class="ico-col">·</span><span class="col-name">title</span><span class="col-type">varchar(200)</span><span class="col-flag nn">NN</span></div>
+        <div class="row"><span class="ico-col">·</span><span class="col-name">content</span><span class="col-type">text</span><span class="col-flag nn">NN</span></div>
+        <div class="row"><span class="ico-col">·</span><span class="col-name">creation_date</span><span class="col-type">date</span><span class="col-flag nn">NN</span></div>
+    </div>
+
+    <!-- Линия связи -->
+    <div class="link" style="left: 420px; top: 290px; width: 302px;"></div>
+    <div class="one"   style="left: 420px; top: 272px;">1</div>
+    <div class="many"  style="left: 706px; top: 272px;">∞</div>
+    <div class="link-label" style="left: 510px; top: 265px;">пишет статьи</div>
+
+    <div class="legend">
+        <h4>Условные обозначения</h4>
+        <div class="item"><span class="b pk">PK</span> первичный ключ (Primary Key)</div>
+        <div class="item"><span class="b fk">FK</span> внешний ключ (Foreign Key)</div>
+        <div class="item"><span class="b uq">UQ</span> UNIQUE — уникальное</div>
+        <div class="item"><span class="b" style="background:#f3f4f6;color:#4b5563;">NN</span> NOT NULL — обязательное</div>
+        <div class="item"><span style="font-family:'Times New Roman'; color:#355688; font-weight:800;">1&nbsp;…&nbsp;∞</span> &nbsp;кратность (один-ко-многим)</div>
+    </div>
+</div>
+
+</body>
+</html>

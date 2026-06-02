@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Eclipse — New Dynamic Web Project</title>
+<style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #cdd6e0;
+           display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+    .wrap { width: 760px; }
+    .titlebar { background: #2b2b2b; color: #fff; padding: 6px 12px; font-size: 12.5px;
+                border-radius: 6px 6px 0 0; display: flex; align-items: center; gap: 10px; }
+    .titlebar b { color: #b48cff; }
+    .titlebar .controls { margin-left: auto; font-family: monospace; opacity: .8; }
+
+    .dialog { background: #f0f0f0; border: 1px solid #888; border-radius: 0 0 6px 6px;
+              box-shadow: 0 12px 28px rgba(0,0,0,0.35); padding: 18px 22px 14px; }
+    .dialog h2 { margin: 0 0 4px; font-size: 16px; color: #1f2937; }
+    .dialog .desc { color: #4b5563; font-size: 12.5px; margin-bottom: 16px; }
+
+    .row { display: flex; align-items: center; margin: 0 0 10px; }
+    .row label { width: 170px; color: #1f2937; font-size: 13px; }
+    .row input, .row select {
+        flex: 1; padding: 4px 8px; border: 1px solid #888; background: #fff;
+        font-size: 13px; color: #1f2937; height: 26px; border-radius: 2px;
+    }
+    .row select { background: #fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12'><polygon points='2,3 10,3 6,9' fill='%23555'/></svg>") right 6px center / 10px no-repeat; padding-right: 22px; appearance: none; }
+    .row button { padding: 4px 12px; background: #fff; border: 1px solid #888; border-radius: 2px; font-size: 12.5px; margin-left: 6px; }
+
+    .group { border: 1px solid #aaa; padding: 12px 14px 14px; margin: 16px 0 10px; border-radius: 3px; position: relative; }
+    .group .gtitle { position: absolute; top: -9px; left: 12px; background: #f0f0f0; padding: 0 6px; font-size: 12px; color: #4b5563; font-weight: 600; }
+
+    .notes { color: #555; font-size: 11.5px; padding: 10px 12px; background: #fffaf2;
+             border-left: 3px solid #d1a035; border-radius: 3px; margin: 8px 0; line-height: 1.55; }
+
+    .footer { display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+              border-top: 1px solid #ccc; padding-top: 14px; margin-top: 14px; }
+    .footer button { padding: 5px 18px; background: #f0f0f0; border: 1px solid #888; border-radius: 2px; font-size: 12.5px; }
+    .footer button.primary { background: #4d76b9; color: #fff; border-color: #355688; font-weight: 600; }
+    .footer button[disabled] { color: #999; background: #ebebeb; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="titlebar">
+        <b>Eclipse</b> · New Dynamic Web Project
+        <span class="controls">— ☐ ✕</span>
+    </div>
+
+    <div class="dialog">
+        <h2>Dynamic Web Project</h2>
+        <div class="desc">Create a standalone Java-based Web Application or add it to a new or existing Enterprise Application.</div>
+
+        <div class="row">
+            <label>Project name:</label>
+            <input type="text" value="persons">
+        </div>
+
+        <div class="row">
+            <label>Project location:</label>
+            <input type="text" value="D:\work\java-ee-labs\persons" disabled>
+            <button>Browse…</button>
+        </div>
+
+        <div class="row">
+            <label>Target runtime:</label>
+            <select><option>Apache Tomcat v10.0</option></select>
+            <button>New Runtime…</button>
+        </div>
+
+        <div class="row">
+            <label>Dynamic web module version:</label>
+            <select><option>5.0</option></select>
+        </div>
+
+        <div class="row">
+            <label>Configuration:</label>
+            <select><option>Default Configuration for Apache Tomcat v10.0</option></select>
+            <button>Modify…</button>
+        </div>
+
+        <div class="notes">
+            A good starting point for working with Apache Tomcat v10.0 runtime.
+            Additional facets can later be installed to add new functionality to the project.
+        </div>
+
+        <div class="group">
+            <span class="gtitle">EAR membership</span>
+            <div class="row" style="margin:0;">
+                <input type="checkbox" id="ear"><label for="ear" style="width:auto;margin-left:6px;">Add project to an EAR</label>
+            </div>
+            <div class="row" style="margin:8px 0 0;">
+                <label>EAR project name:</label>
+                <input type="text" disabled value="">
+                <button disabled>New Project…</button>
+            </div>
+        </div>
+
+        <div class="group">
+            <span class="gtitle">Working sets</span>
+            <div class="row" style="margin:0;">
+                <input type="checkbox" id="ws"><label for="ws" style="width:auto;margin-left:6px;">Add project to working sets</label>
+            </div>
+        </div>
+
+        <div class="footer">
+            <button>? Help</button>
+            <button disabled>&lt; Back</button>
+            <button>Next &gt;</button>
+            <button class="primary">Finish</button>
+            <button>Cancel</button>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

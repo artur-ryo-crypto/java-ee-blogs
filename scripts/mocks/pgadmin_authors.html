@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>pgAdmin 4 — Data: authors</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #ebebeb; color: #444; font-size: 13px; }
+.titlebar { background: linear-gradient(180deg, #4d76b9 0%, #355688 100%); color: #fff; padding: 6px 14px; font-size: 12.5px; display: flex; align-items: center; gap: 10px; }
+.titlebar .logo { font-weight: 800; font-size: 14px; }
+.titlebar .controls { margin-left: auto; font-family: monospace; }
+.menu { background: #f4f4f4; border-bottom: 1px solid #c8c8c8; padding: 4px 12px; font-size: 12px; display: flex; gap: 14px; color: #555; }
+.toolbar { background: #fafafa; border-bottom: 1px solid #d8d8d8; padding: 6px 12px; display: flex; align-items: center; gap: 6px; }
+.tb-btn { background: #fff; border: 1px solid #cfcfcf; border-radius: 4px; padding: 4px 9px; font-size: 12px; color: #444; }
+.tb-btn.run { background: #c6e3c6; border-color: #79b779; color: #1f5c1f; font-weight: 600; }
+.layout { display: flex; height: calc(100vh - 92px); }
+.tree { width: 290px; background: #fcfcfc; border-right: 1px solid #d8d8d8; overflow: auto; padding: 6px 8px; font-size: 12.5px; }
+.tree .node { padding: 3px 4px 3px 0; white-space: nowrap; color: #333; line-height: 1.3; }
+.tree .active { background: #cce0ff; }
+.right { flex: 1; display: flex; flex-direction: column; background: #fff; }
+.qtab { padding: 5px 14px; background: #fff; font-family: monospace; font-size: 11.5px; border-bottom: 2px solid #4d76b9; border-right: 1px solid #ddd; }
+.editor { background: #fcfcfc; font-family: 'Consolas', monospace; font-size: 13.5px; padding: 12px; white-space: pre; color: #222; height: 18%; overflow: auto; border-bottom: 1px solid #d4d4d4; line-height: 1.55; }
+.editor .kw { color: #0033b3; font-weight: 700; }
+.editor .ln { color: #aaa; display: inline-block; width: 22px; text-align: right; margin-right: 12px; }
+.output-tabs { display: flex; background: #ececec; border-bottom: 1px solid #c8c8c8; padding: 0 8px; font-size: 12px; }
+.ot { padding: 6px 16px; color: #555; border-right: 1px solid #d8d8d8; }
+.ot.active { background: #fff; color: #222; font-weight: 600; border-bottom: 2px solid #4d76b9; }
+.data-area { flex: 1; overflow: auto; background: #fff; }
+table.data { border-collapse: collapse; width: 100%; font-family: 'Consolas', monospace; font-size: 12.5px; }
+table.data thead th { background: #d9e7f9; color: #2a4d80; border: 1px solid #b8cce4; padding: 6px 10px; font-weight: 700; text-align: left; position: sticky; top: 0; white-space: nowrap; }
+table.data tbody td { border: 1px solid #e0e0e0; padding: 5px 10px; color: #333; white-space: nowrap; }
+table.data tbody tr:nth-child(even) td { background: #f8fafe; }
+table.data .pk-col { background: #fff8e6 !important; color: #b06000; font-weight: 600; text-align: right; }
+.statusbar { background: #ececec; border-top: 1px solid #c8c8c8; padding: 4px 12px; font-size: 11.5px; color: #666; display: flex; justify-content: space-between; }
+.statusbar .ok { color: #2a8a2a; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="titlebar">
+    <span class="logo">pgAdmin 4</span>
+    PostgreSQL 16 (localhost:5432) / blogs_jee / public.authors / View Data
+    <span class="controls">— ☐ ✕</span>
+</div>
+<div class="menu"><span>Object</span><span>Tools</span><span>Help</span></div>
+<div class="toolbar">
+    <button class="tb-btn">↶ Open File</button>
+    <button class="tb-btn">💾 Save</button>
+    <button class="tb-btn run">▶ Execute (F5)</button>
+    <button class="tb-btn">⏹ Stop</button>
+    <div style="margin-left:auto; font-size:12px; color:#666;">Connected as <b>postgres</b> @ <b>blogs_jee</b></div>
+</div>
+
+<div class="layout">
+    <aside class="tree">
+        <div class="node">📦 Servers</div>
+        <div class="node" style="padding-left:14px;">🗄 PostgreSQL 16</div>
+        <div class="node" style="padding-left:30px;">🗄 blogs_jee</div>
+        <div class="node" style="padding-left:46px;">📂 Schemas / public / Tables</div>
+        <div class="node active" style="padding-left:62px;">🗒 authors</div>
+        <div class="node" style="padding-left:78px; color:#c46a00; font-family:monospace;">· id : serial PK</div>
+        <div class="node" style="padding-left:78px; color:#555; font-family:monospace;">· name : varchar(100)</div>
+        <div class="node" style="padding-left:78px; color:#555; font-family:monospace;">· registration_date : date</div>
+        <div class="node" style="padding-left:78px; color:#555; font-family:monospace;">· email : varchar(120) UQ</div>
+        <div class="node" style="padding-left:78px; color:#555; font-family:monospace;">· (10 rows)</div>
+        <div class="node" style="padding-left:62px;">🗒 blogs</div>
+    </aside>
+
+    <section class="right">
+        <div style="display:flex;background:#f8f8f8;border-bottom:1px solid #d8d8d8;">
+            <div class="qtab">SELECT * FROM authors — blogs_jee on postgres@PostgreSQL 16</div>
+        </div>
+
+        <div class="editor"><span class="ln">1</span><span class="kw">SELECT</span> id, name, registration_date, email
+<span class="ln">2</span><span class="kw">FROM</span>   public.authors
+<span class="ln">3</span><span class="kw">ORDER BY</span> id <span class="kw">ASC</span>;
+</div>
+
+        <div class="output-tabs">
+            <div class="ot active">Data Output</div>
+            <div class="ot">Messages</div>
+            <div class="ot">Explain</div>
+            <div class="ot">Notifications</div>
+        </div>
+
+        <div class="data-area">
+            <table class="data">
+                <thead><tr>
+                    <th>id [PK] integer</th>
+                    <th>name varchar(100)</th>
+                    <th>registration_date date</th>
+                    <th>email varchar(120)</th>
+                </tr></thead>
+                <tbody>
+                    <tr><td class="pk-col">1</td><td>Артём Левин</td>        <td>2023-02-14</td><td>a.levin@aurora.blog</td></tr>
+                    <tr><td class="pk-col">2</td><td>Мария Орлова</td>       <td>2023-03-21</td><td>m.orlova@aurora.blog</td></tr>
+                    <tr><td class="pk-col">3</td><td>Дмитрий Васнецов</td>   <td>2023-05-09</td><td>d.vasnetsov@aurora.blog</td></tr>
+                    <tr><td class="pk-col">4</td><td>Екатерина Соболева</td> <td>2023-07-18</td><td>e.soboleva@aurora.blog</td></tr>
+                    <tr><td class="pk-col">5</td><td>Александр Жуков</td>    <td>2023-09-02</td><td>a.zhukov@aurora.blog</td></tr>
+                    <tr><td class="pk-col">6</td><td>Анна Беликова</td>      <td>2023-11-12</td><td>a.belikova@aurora.blog</td></tr>
+                    <tr><td class="pk-col">7</td><td>Сергей Никитин</td>     <td>2024-01-23</td><td>s.nikitin@aurora.blog</td></tr>
+                    <tr><td class="pk-col">8</td><td>Ольга Кравцова</td>     <td>2024-04-05</td><td>o.kravtsova@aurora.blog</td></tr>
+                    <tr><td class="pk-col">9</td><td>Иван Петренко</td>      <td>2024-06-14</td><td>i.petrenko@aurora.blog</td></tr>
+                    <tr><td class="pk-col">10</td><td>Виктория Шарова</td>   <td>2024-08-30</td><td>v.sharova@aurora.blog</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<div class="statusbar">
+    <div>blogs_jee · public.authors · 10 rows · query 4 msec</div>
+    <div><span class="ok">✓ Successful</span> · 10 rows fetched</div>
+</div>
+
+</body>
+</html>

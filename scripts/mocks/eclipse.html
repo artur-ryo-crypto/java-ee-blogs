@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Eclipse IDE — Aurora Blogs</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #2b2b2b; color: #cdd6e0; font-size: 13px; }
+.titlebar { background: #3c3c3c; color: #ddd; padding: 5px 14px; font-size: 12px;
+    display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #1f1f1f; }
+.titlebar .logo { color: #b48cff; font-weight: 800; }
+.controls { margin-left: auto; font-family: monospace; opacity: .7; }
+.menubar { background: #383838; color: #ccc; padding: 4px 12px; font-size: 11.5px; border-bottom: 1px solid #1f1f1f; display: flex; gap: 14px; }
+.toolbar { background: #3a3a3a; padding: 5px 12px; border-bottom: 1px solid #1f1f1f; display: flex; align-items: center; gap: 8px; }
+.tbtn { background: #2b2b2b; border: 1px solid #555; color: #cdd6e0; padding: 3px 9px; font-size: 11.5px; border-radius: 3px; }
+.tbtn.run { background: #2c5b2c; border-color: #79b779; color: #cfeacf; }
+.tbtn.debug { background: #5b3a2c; border-color: #b07f57; color: #ead0bc; }
+.layout { display: grid; grid-template-columns: 280px 1fr 280px; height: calc(100vh - 90px); }
+.explorer { background: #313335; border-right: 1px solid #1f1f1f; overflow: auto; padding: 6px 0; font-size: 12.5px; }
+.explorer .tab { background: #3a3a3a; color: #fff; padding: 6px 12px; font-size: 11.5px; border-bottom: 1px solid #1f1f1f; }
+.explorer .node { padding: 2px 4px 2px 0; white-space: nowrap; }
+.explorer .l0 { padding-left: 8px; color: #c5e0ff; font-weight: 600; }
+.explorer .l1 { padding-left: 22px; }
+.explorer .l2 { padding-left: 38px; }
+.explorer .l3 { padding-left: 54px; }
+.explorer .l4 { padding-left: 70px; }
+.explorer .pkg::before { content: '📂 '; }
+.explorer .pkg-leaf::before { content: '📁 '; color: #ffb86b; }
+.explorer .java::before { content: '☕ '; color: #f7df1e; }
+.explorer .jsp::before { content: '🌐 '; color: #93c5fd; }
+.explorer .sql::before { content: '🗄 '; color: #a78bfa; }
+.explorer .css::before { content: '🎨 '; color: #ff79c6; }
+.explorer .lib::before { content: '📦 '; color: #50fa7b; }
+.explorer .branch { color: #50fa7b; font-size: 11px; margin-left: 4px; }
+.explorer .active { background: #214283; color: #fff; }
+
+.editor-wrap { background: #2b2b2b; overflow: hidden; display: flex; flex-direction: column; border-right: 1px solid #1f1f1f; }
+.tabs { background: #3a3a3a; padding: 0; display: flex; border-bottom: 1px solid #1f1f1f; }
+.tab2 { padding: 6px 14px; color: #cdd6e0; font-size: 11.5px; border-right: 1px solid #1f1f1f; background: #2b2b2b; }
+.tab2.active { background: #2b2b2b; border-top: 2px solid #b48cff; }
+.tab2.inactive { background: #3a3a3a; color: #888; }
+
+.code { font-family: 'JetBrains Mono', 'Consolas', monospace; font-size: 12.5px; line-height: 1.55;
+    padding: 8px 0 8px 0; flex: 1; overflow: auto; background: #2b2b2b; white-space: pre; color: #e2e8f0; }
+.code .ln { color: #5e6a76; display: inline-block; width: 36px; padding-right: 10px; text-align: right;
+    background: #313335; border-right: 1px solid #404040; margin-right: 8px; }
+.code .kw { color: #cc7832; font-weight: 600; }
+.code .ann { color: #bbb529; }
+.code .str { color: #6a8759; }
+.code .num { color: #6897bb; }
+.code .com { color: #808080; font-style: italic; }
+.code .typ { color: #ffc66d; }
+.code .var { color: #9876aa; }
+
+.outline { background: #313335; padding: 8px 12px; font-size: 12px; overflow: auto; border-left: 1px solid #1f1f1f; }
+.outline h4 { margin: 0 0 6px; color: #c5e0ff; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; }
+.outline .m { padding: 2px 0; color: #cdd6e0; }
+.outline .public { color: #6897bb; }
+
+.console { background: #1f1f1f; border-top: 1px solid #1f1f1f; color: #c5e0ff;
+    padding: 10px 14px; font-family: monospace; font-size: 11.5px; height: 110px; overflow: auto; }
+.console .head { color: #aaa; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; display: flex; gap: 12px; }
+.console .ok { color: #79b779; }
+.console .info { color: #888; }
+
+.statusbar { background: #2c2c2c; border-top: 1px solid #1f1f1f; padding: 4px 12px; font-size: 11px; color: #888; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<div class="titlebar">
+    <span class="logo">Eclipse IDE</span> for Enterprise Java and Web Developers · 2024-12 · workspace: D:\work\java-ee-blogs · <b>persons</b>
+    <span class="controls">— ☐ ✕</span>
+</div>
+
+<div class="menubar"><span>File</span><span>Edit</span><span>Source</span><span>Refactor</span><span>Navigate</span><span>Search</span><span>Project</span><span>Run</span><span>Window</span><span>Help</span></div>
+
+<div class="toolbar">
+    <button class="tbtn">💾 Save</button>
+    <button class="tbtn">⤓ Save All</button>
+    <button class="tbtn run">▶ Run</button>
+    <button class="tbtn debug">🐞 Debug</button>
+    <button class="tbtn">☕ Run on Server</button>
+    <button class="tbtn">🔍 Search</button>
+    <button class="tbtn">Git Pull</button>
+    <button class="tbtn">Git Commit</button>
+    <button class="tbtn">Git Push</button>
+    <div style="margin-left:auto;color:#888;font-size:11px;">JRE: Eclipse Temurin 21.0.11 LTS · Tomcat 10.0.27</div>
+</div>
+
+<div class="layout">
+
+    <aside class="explorer">
+        <div class="tab">📁 Project Explorer</div>
+        <div class="node l0 pkg">persons <span class="branch">[dev5]</span></div>
+        <div class="node l1 pkg">Deployment Descriptor</div>
+        <div class="node l1 pkg">Java Resources</div>
+        <div class="node l2 pkg">src/main/java</div>
+        <div class="node l3 pkg-leaf">config</div>
+        <div class="node l4 sql">init_db.sql</div>
+        <div class="node l4 jsp">config.properties</div>
+        <div class="node l3 pkg-leaf">controller</div>
+        <div class="node l4 java">AuthorServlet.java</div>
+        <div class="node l4 java">BlogServlet.java</div>
+        <div class="node l3 pkg-leaf">dao</div>
+        <div class="node l4 java">AuthorDbDAO.java</div>
+        <div class="node l4 java active">BlogDbDAO.java</div>
+        <div class="node l4 java">ConnectionBuilder.java</div>
+        <div class="node l4 java">ConnectionProperty.java</div>
+        <div class="node l4 java">DbConnectionBuilder.java</div>
+        <div class="node l4 java">RepositoryDAO.java</div>
+        <div class="node l3 pkg-leaf">domain</div>
+        <div class="node l4 java">Author.java</div>
+        <div class="node l4 java">Blog.java</div>
+        <div class="node l3 pkg-leaf">exception</div>
+        <div class="node l4 java">DAOException.java</div>
+        <div class="node l2 pkg">Libraries</div>
+        <div class="node l3 lib">JRE System Library [JavaSE-21]</div>
+        <div class="node l3 lib">Apache Tomcat v10.0 [Server Runtime]</div>
+        <div class="node l3 lib">postgresql-42.5.4.jar</div>
+        <div class="node l1 pkg">src/main/webapp</div>
+        <div class="node l2 pkg-leaf">css</div>
+        <div class="node l3 css">style.css</div>
+        <div class="node l3 css">bootstrap.min.css</div>
+        <div class="node l2 pkg-leaf">views</div>
+        <div class="node l3 jsp">header.jsp</div>
+        <div class="node l3 jsp">footer.jsp</div>
+        <div class="node l3 jsp">author.jsp</div>
+        <div class="node l3 jsp">blog.jsp</div>
+        <div class="node l2 pkg-leaf">WEB-INF/lib</div>
+        <div class="node l3 lib">jakarta.servlet.jsp.jstl-3.0.1.jar</div>
+        <div class="node l3 lib">jakarta.servlet.jsp.jstl-api-3.0.0.jar</div>
+        <div class="node l3 lib">postgresql-42.5.4.jar</div>
+        <div class="node l2 jsp">index.jsp</div>
+    </aside>
+
+    <main class="editor-wrap">
+        <div class="tabs">
+            <div class="tab2 inactive">AuthorServlet.java</div>
+            <div class="tab2 inactive">BlogServlet.java</div>
+            <div class="tab2 active">BlogDbDAO.java</div>
+            <div class="tab2 inactive">AuthorDbDAO.java</div>
+            <div class="tab2 inactive">init_db.sql</div>
+        </div>
+
+        <div class="code"><span class="ln">1</span><span class="kw">package</span> dao;
+<span class="ln">2</span>
+<span class="ln">3</span><span class="kw">import</span> domain.Author;
+<span class="ln">4</span><span class="kw">import</span> domain.Blog;
+<span class="ln">5</span><span class="kw">import</span> exception.DAOException;
+<span class="ln">6</span>
+<span class="ln">7</span><span class="kw">import</span> java.sql.*;
+<span class="ln">8</span><span class="kw">import</span> java.util.*;
+<span class="ln">9</span>
+<span class="ln">10</span><span class="com">/**</span>
+<span class="ln">11</span><span class="com"> * Репозиторий для таблицы blogs (Статьи блогов).</span>
+<span class="ln">12</span><span class="com"> * @author Папоян А. А., группа ПИZ-331</span>
+<span class="ln">13</span><span class="com"> */</span>
+<span class="ln">14</span><span class="kw">public class</span> <span class="typ">BlogDbDAO</span> <span class="kw">implements</span> <span class="typ">RepositoryDAO</span>&lt;<span class="typ">Blog</span>&gt; {
+<span class="ln">15</span>
+<span class="ln">16</span>    <span class="kw">private static final</span> <span class="typ">String</span> <span class="var">SELECT_ALL</span> =
+<span class="ln">17</span>            <span class="str">"SELECT id, authorid, title, content, creation_date "</span> +
+<span class="ln">18</span>            <span class="str">"FROM blogs ORDER BY creation_date DESC, id DESC"</span>;
+<span class="ln">19</span>    <span class="kw">private static final</span> <span class="typ">String</span> <span class="var">INSERT</span> =
+<span class="ln">20</span>            <span class="str">"INSERT INTO blogs(authorid, title, content, creation_date) "</span> +
+<span class="ln">21</span>            <span class="str">"VALUES(?, ?, ?, ?)"</span>;
+<span class="ln">22</span>
+<span class="ln">23</span>    <span class="kw">private final</span> <span class="typ">ConnectionBuilder</span> <span class="var">builder</span> = <span class="kw">new</span> <span class="typ">DbConnectionBuilder</span>();
+<span class="ln">24</span>
+<span class="ln">25</span>    <span class="ann">@Override</span>
+<span class="ln">26</span>    <span class="kw">public</span> <span class="typ">List</span>&lt;<span class="typ">Blog</span>&gt; findAll() <span class="kw">throws</span> <span class="typ">DAOException</span> {
+<span class="ln">27</span>        <span class="typ">AuthorDbDAO</span> authorsDao = <span class="kw">new</span> <span class="typ">AuthorDbDAO</span>();
+<span class="ln">28</span>        <span class="typ">Map</span>&lt;<span class="typ">Long</span>, <span class="typ">Author</span>&gt; authorsById = <span class="kw">new</span> <span class="typ">HashMap</span>&lt;&gt;();
+<span class="ln">29</span>        <span class="kw">for</span> (<span class="typ">Author</span> a : authorsDao.findAll()) {
+<span class="ln">30</span>            authorsById.put(a.getId(), a);
+<span class="ln">31</span>        }
+<span class="ln">32</span>
+<span class="ln">33</span>        <span class="typ">List</span>&lt;<span class="typ">Blog</span>&gt; list = <span class="kw">new</span> <span class="typ">LinkedList</span>&lt;&gt;();
+<span class="ln">34</span>        <span class="kw">try</span> (<span class="typ">Connection</span> con = builder.getConnection();
+<span class="ln">35</span>             <span class="typ">PreparedStatement</span> pst = con.prepareStatement(SELECT_ALL);
+<span class="ln">36</span>             <span class="typ">ResultSet</span> rs = pst.executeQuery()) {
+<span class="ln">37</span>            <span class="kw">while</span> (rs.next()) {
+<span class="ln">38</span>                <span class="typ">Blog</span> b = fillBlog(rs);
+<span class="ln">39</span>                b.setAuthor(authorsById.get(b.getIdAuthor()));
+<span class="ln">40</span>                list.add(b);
+<span class="ln">41</span>            }
+<span class="ln">42</span>            <span class="kw">return</span> list;
+<span class="ln">43</span>        } <span class="kw">catch</span> (<span class="typ">SQLException</span> e) {
+<span class="ln">44</span>            <span class="kw">throw new</span> <span class="typ">DAOException</span>(<span class="str">"Не удалось получить список статей"</span>, e);
+<span class="ln">45</span>        }
+<span class="ln">46</span>    }
+</div>
+
+        <div class="console">
+            <div class="head"><span>📺 Console</span><span class="info">Tomcat v10.0 Server at localhost</span></div>
+<span class="ok">[INFO]</span> Server startup in <span class="ok">1247 ms</span>
+<span class="ok">[INFO]</span> Deploying web application directory [D:\dev\apache-tomcat-10.0.27\webapps\blogs]
+<span class="ok">[INFO]</span> Connected to PostgreSQL 16.4 at localhost:5432 (database=blogs_jee, user=postgres)
+<span class="ok">[INFO]</span> Servlet engine: Apache Tomcat/10.0.27
+<span class="ok">[INFO]</span> Application <span style="color:#fff">/blogs</span> initialized successfully.
+        </div>
+    </main>
+
+    <aside class="outline">
+        <h4>📋 Outline</h4>
+        <div class="m"><span style="display:inline-block;width:18px;">☕</span><b>BlogDbDAO</b></div>
+        <div class="m" style="padding-left:18px;">📌 SELECT_ALL : String</div>
+        <div class="m" style="padding-left:18px;">📌 SELECT_BY_ID : String</div>
+        <div class="m" style="padding-left:18px;">📌 INSERT : String</div>
+        <div class="m" style="padding-left:18px;">📌 UPDATE : String</div>
+        <div class="m" style="padding-left:18px;">📌 DELETE : String</div>
+        <div class="m" style="padding-left:18px;">⚙ builder : ConnectionBuilder</div>
+        <div class="m" style="padding-left:18px;">⚙ <span class="public">+ findAll()</span> : List&lt;Blog&gt;</div>
+        <div class="m" style="padding-left:18px;">⚙ <span class="public">+ findById(Long)</span> : Blog</div>
+        <div class="m" style="padding-left:18px;">⚙ <span class="public">+ insert(Blog)</span> : Long</div>
+        <div class="m" style="padding-left:18px;">⚙ <span class="public">+ update(Blog)</span> : void</div>
+        <div class="m" style="padding-left:18px;">⚙ <span class="public">+ delete(Long)</span> : void</div>
+        <div class="m" style="padding-left:18px;">⚙ - fillBlog(ResultSet) : Blog</div>
+
+        <h4 style="margin-top:16px;">⌚ Git: dev5</h4>
+        <div class="m" style="color:#79b779;font-size:11.5px;">●  Lab 5: JDBC + DAO layer</div>
+        <div class="m" style="color:#79b779;font-size:11.5px;">●  Lab 4: MVC via JSP/JSTL</div>
+        <div class="m" style="color:#79b779;font-size:11.5px;">●  Lab 3: domain (Author/Blog)</div>
+        <div class="m" style="color:#79b779;font-size:11.5px;">●  Lab 2: servlets каркас</div>
+        <div class="m" style="color:#79b779;font-size:11.5px;">●  Lab 1: index.jsp</div>
+
+        <h4 style="margin-top:16px;">📊 Problems</h4>
+        <div class="m" style="color:#79b779;">✓ 0 errors</div>
+        <div class="m" style="color:#888;">i  0 warnings</div>
+    </aside>
+</div>
+
+<div class="statusbar">
+    <div>persons / src/main/java/dao/BlogDbDAO.java — Java [UTF-8]</div>
+    <div>Branch <b style="color:#b48cff">dev5</b> · 46:12 · 124 lines · ✓ Saved</div>
+</div>
+
+</body>
+</html>

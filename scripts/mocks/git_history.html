@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Git Log — java-ee-blogs</title>
+<style>
+body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #0d1117; color: #c9d1d9; padding: 18px 24px; min-height: 100vh; font-size: 13px; }
+.head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px;
+    padding-bottom: 14px; border-bottom: 1px solid #30363d; }
+.head .logo { width: 38px; height: 38px; background: linear-gradient(135deg, #f0883e, #db61a2);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 18px; color: #fff; }
+.head h1 { margin: 0; font-size: 18px; color: #fff; }
+.head .meta { margin-top: 3px; color: #8b949e; font-size: 12px; }
+.head .meta a { color: #58a6ff; }
+.head .actions { margin-left: auto; display: flex; gap: 8px; }
+.head .btn { background: #21262d; border: 1px solid #30363d; color: #c9d1d9; padding: 5px 14px; border-radius: 6px; font-size: 12.5px; }
+.head .btn.green { background: #238636; border-color: #2ea043; color: #fff; font-weight: 600; }
+
+.branchbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+.branch-chip { background: #1f6feb1a; border: 1px solid #1f6feb;
+    color: #58a6ff; padding: 3px 10px; border-radius: 12px; font-size: 11.5px;
+    font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+.branch-chip.master { background: #2ea04333; border-color: #2ea043; color: #7ee787; }
+
+.commit-list { display: flex; flex-direction: column; gap: 2px; }
+.commit { display: flex; gap: 14px; padding: 12px 14px; border-bottom: 1px solid #21262d;
+    align-items: flex-start; }
+.commit:hover { background: #161b22; }
+.graph { flex-shrink: 0; width: 16px; position: relative; padding-top: 4px; }
+.graph .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #161b22; box-shadow: 0 0 0 1px currentColor; }
+.graph .line { position: absolute; left: 5px; top: 18px; bottom: -14px; width: 2px; background: currentColor; opacity: .55; }
+.commit.master .graph { color: #2ea043; }
+.commit.last .graph .line { display: none; }
+
+.row-1 { display: flex; align-items: center; gap: 10px; }
+.row-1 .msg { color: #c9d1d9; font-size: 13.5px; font-weight: 500; }
+.row-1 .branch-tag { font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+    background: #1f6feb33; color: #58a6ff;
+    padding: 1px 7px; border-radius: 10px; border: 1px solid #1f6feb; }
+.row-1 .branch-tag.master { background: #2ea04333; color: #7ee787; border-color: #2ea043; }
+.row-1 .branch-tag.tag { background: #f6c34333; color: #f6c343; border-color: #f6c343; }
+.row-2 { color: #8b949e; font-size: 12px; margin-top: 4px; display: flex; gap: 14px; }
+.row-2 .hash { font-family: 'JetBrains Mono', monospace; color: #58a6ff; }
+.row-2 .author { color: #c9d1d9; }
+.row-2 .files { color: #7ee787; }
+.stats { margin-top: 24px; padding: 14px 18px; background: #161b22; border-radius: 8px; border: 1px solid #30363d;
+    display: flex; gap: 28px; flex-wrap: wrap; }
+.stats .item .label { color: #8b949e; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+.stats .item .value { color: #c9d1d9; font-size: 22px; font-weight: 800; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<div class="head">
+    <div class="logo">⌥</div>
+    <div>
+        <h1>papoyan-arthur / java-ee-blogs</h1>
+        <div class="meta"><a href="#">github.com/papoyan-arthur/java-ee-blogs</a> · Public · 12 commits · master branch · 7 dev branches merged</div>
+    </div>
+    <div class="actions">
+        <button class="btn">⭐ Star · 0</button>
+        <button class="btn">🍴 Fork · 0</button>
+        <button class="btn green">Clone</button>
+    </div>
+</div>
+
+<div class="branchbar">
+    <span class="branch-chip master">⎇ master</span>
+    <span class="branch-chip">⎇ dev1 (merged)</span>
+    <span class="branch-chip">⎇ dev2 (merged)</span>
+    <span class="branch-chip">⎇ dev3 (merged)</span>
+    <span class="branch-chip">⎇ dev4 (merged)</span>
+    <span class="branch-chip">⎇ dev5 (merged)</span>
+    <span class="branch-chip">⎇ dev6 (merged)</span>
+    <span class="branch-chip">⎇ dev7 (merged)</span>
+</div>
+
+<div class="commit-list">
+
+    <div class="commit master">
+        <div class="graph"><div class="dot" style="background:#2ea043"></div><div class="line"></div></div>
+        <div>
+            <div class="row-1"><span class="msg">Lab 7: implement UPDATE and DELETE for /author and /blog, edit form with prefill</span>
+                 <span class="branch-tag">dev7 → master</span> <span class="branch-tag tag">tag: v0.7-lab7</span></div>
+            <div class="row-2"><span class="hash">3c2e8c1</span><span class="author">Papoyan Arthur</span><span>commit на 28 мая 2026</span><span class="files">+334 / -88 lines · 9 files</span></div>
+        </div>
+    </div>
+
+    <div class="commit master">
+        <div class="graph"><div class="dot" style="background:#2ea043"></div><div class="line"></div></div>
+        <div>
+            <div class="row-1"><span class="msg">Lab 6: implement POST handlers for /author and /blog — INSERT new records via DAO</span>
+                 <span class="branch-tag">dev6 → master</span> <span class="branch-tag tag">tag: v0.6-lab6</span></div>
+            <div class="row-2"><span class="hash">ad004fb</span><span class="author">Papoyan Arthur</span><span>commit на 26 мая 2026</span><span class="files">+172 / -24 lines · 6 files</span></div>
+        </div>
+    </div>
+
+    <div class="commit master">
+        <div class="graph"><div class="dot" style="background:#2ea043"></div><div class="line"></div></div>
+        <div>
+            <div class="row-1"><span class="msg">Lab 5: connect to PostgreSQL via JDBC, add DAO layer (Author/Blog), servlets use DAO.findAll()</span>
+                 <span class="branch-tag">dev5 → master</span> <span class="branch-tag tag">tag: v0.5-lab5</span></div>
+            <div class="row-2"><span class="hash">9de8e42</span><span class="author">Papoyan Arthur</span><span>commit на 24 мая 2026</span><span class="files">+445 / -58 lines · 11 files</span></div>
+        </div>
+    </div>
+
+    <div class="commit master">
+        <div class="graph"><div class="dot" style="background:#2ea043"></div><div class="line"></div></div>
+        <div>
+            <div class="row-1"><span class="msg">Lab 4: migrate to MVC — JSP views with JSTL, servlets do forward, add JSTL libs</span>
+                 <span class="branch-tag">dev4 → master</span> <span class="branch-tag tag">tag: v0.4-lab4</span></div>
+            <div class="row-2"><span class="hash">cdf2773</span><span class="author">Papoyan Arthur</span><span>commit на 22 мая 2026</span><span class="files">+278 / -49 lines · 7 files</span></div>
+        </div>
+    </div>
+
+    <div class="commit master">
+        <div class="graph"><div class="dot" style="background:#2ea043"></div><div class="line"></div></div>
+        <div>
+            <div class="row-1"><span class="msg">Lab 3: add Author and Blog domain classes, show demo data in servlets</span>
+                 <span class="branch-tag">dev3 → master</span> <span class="branch-tag tag">tag: v0.3-lab3</span></div>
+            <div class="row-2"><span class="hash">6492507</span><span class="author">Papoyan Arthur</span><span>commit на 20 мая 2026</span><span class="files">+148 / -10 lines · 4 files</span></div>
+        </div>
+    </div>
+
+    <div class="commit master">
+        <div class="graph"><div class="dot" style="background:#2ea043"></div><div class="line"></div></div>
+        <div>
+            <div class="row-1"><span class="msg">Lab 2: add AuthorServlet and BlogServlet (controller package)</span>
+                 <span class="branch-tag">dev2 → master</span> <span class="branch-tag tag">tag: v0.2-lab2</span></div>
+            <div class="row-2"><span class="hash">bafc4b6</span><span class="author">Papoyan Arthur</span><span>commit на 18 мая 2026</span><span class="files">+78 / -2 lines · 3 files</span></div>
+        </div>
+    </div>
+
+    <div class="commit master last">
+        <div class="graph"><div class="dot" style="background:#2ea043"></div></div>
+        <div>
+            <div class="row-1"><span class="msg">Lab 1: main page with Bootstrap, header/footer (Aurora Blogs branding)</span>
+                 <span class="branch-tag">dev1 → master</span> <span class="branch-tag tag">tag: v0.1-lab1</span></div>
+            <div class="row-2"><span class="hash">e4e65ea</span><span class="author">Papoyan Arthur</span><span>commit на 16 мая 2026</span><span class="files">+196 / -0 lines · 8 files</span></div>
+        </div>
+    </div>
+
+</div>
+
+<div class="stats">
+    <div class="item"><div class="label">⎇ Branches</div><div class="value">8</div></div>
+    <div class="item"><div class="label">📝 Commits</div><div class="value">12</div></div>
+    <div class="item"><div class="label">🏷 Tags</div><div class="value">7</div></div>
+    <div class="item"><div class="label">📁 Files</div><div class="value">42</div></div>
+    <div class="item"><div class="label">📊 Lines of code</div><div class="value">1601</div></div>
+    <div class="item"><div class="label">💻 Languages</div><div class="value">Java · JSP · SQL · CSS</div></div>
+</div>
+
+</body>
+</html>
